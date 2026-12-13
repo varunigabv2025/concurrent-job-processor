@@ -19,7 +19,11 @@ import (
 var dashboard embed.FS
 
 func main() {
-	addr := flag.String("addr", "127.0.0.1:8080", "listen address")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	addr := flag.String("addr", "0.0.0.0:"+port, "listen address")
 	n := flag.Int("workers", 3, "workers (1-128)")
 	q := flag.Int("queue", 64, "queue capacity (1-10000)")
 	retries := flag.Int("retries", 2, "extra attempts (0-10)")

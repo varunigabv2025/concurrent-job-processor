@@ -19,12 +19,24 @@ For a visible backlog, run `go run . -workers 2 -queue 8 -retries 2 -delay 2s -g
 
 | Flag | Default | Meaning |
 |---|---|---|
-| -addr | 127.0.0.1:8080 | Listen address |
+| -addr | 0.0.0.0:8080 | Overrides PORT and the default bind address |
 | -workers | 3 | Concurrent workers, 1–128 |
 | -queue | 64 | Waiting slots, 1–10000 |
 | -retries | 2 | Extra attempts after the first, 0–10 |
 | -delay | 350ms | Artificial latency per attempt, 0–1m |
 | -grace | 15s | Positive shutdown budget shared by HTTP and workers |
+
+## Deploy on Render
+
+Create a Go Web Service from the main branch at the repository root.
+
+- Build command: `go build -o app .`
+- Start command: `./app`
+- Health check path: `/health`
+
+GoTask listens on all interfaces at `0.0.0.0:$PORT`. An unset or empty PORT defaults to 8080. Omit `-addr` on Render so the assigned port takes effect. Other flags still work. Check `/health` for HTTP 200 and open `/` for the dashboard.
+
+For local-only access use `go run . -addr 127.0.0.1:8080`. Public deployments expose all job data without authentication. Use sample text only.
 
 ## Architecture
 
