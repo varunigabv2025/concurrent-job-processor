@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"embed"
 	"flag"
 	"log"
 	"net/http"
@@ -13,6 +14,9 @@ import (
 	"github.com/varunigabv2025/concurrent-job-processor/api"
 	"github.com/varunigabv2025/concurrent-job-processor/worker"
 )
+
+//go:embed web/*
+var dashboard embed.FS
 
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8080", "listen address")
@@ -31,6 +35,10 @@ func main() {
 	}
 	mux := http.NewServeMux()
 	mux.Handle("/", api.New(p))
+	mux.Handle("GET /web/", http.FileServer(http.FS(dashboard)))
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFileFS(w, r, dashboard, "web/index.html")
+	})
 	srv := &http.Server{
 		Addr: *addr, Handler: mux, ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second,

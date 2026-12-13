@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoTask · Job monitor</title>
+<link rel="stylesheet" href="/web/style.css">
+<script defer src="/web/app.js"></script>
+</head>
+<body>
+<header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6046dd"/><path d="M7 10h18M7 16h9m-9 6h6m4-2 3 3 6-8" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>GoTask</strong><span id="live" role="status">Connecting…</span></nav></header>
+<main>
+<div class="row"><h1>Job monitor</h1><small id="updated">Waiting for server</small></div>
+<p id="warning" role="alert"></p>
+<section id="counts" aria-label="Job counts"></section>
+<div class="grid">
+<section><h2>Submit a job</h2>
+<form>
+<div class="fields">
+<label>Operation<select id="type"><option value="uppercase">Uppercase</option><option value="lowercase">Lowercase</option><option value="word_count">Word count</option><option value="reverse">Reverse</option></select></label>
+<label>Failure simulation<select id="fail"><option value="0">Off</option></select></label>
+</div>
+<label>Input text<textarea id="payload" required rows="3" maxlength="4096" placeholder="Enter text to process…"></textarea></label>
+<div class="row"><span id="notice" role="status"></span><button disabled>Submit job →</button></div>
+</form></section>
+<section><div class="row"><h2>Worker pool</h2><small id="busy"></small></div>
+<div id="workers">Loading workers…</div></section>
+</div>
+<section class="history"><div class="row"><h2>Job history</h2><small id="stats"></small></div>
+<div class="scroll" tabindex="0" aria-label="Job history table"><table><thead><tr><th>Job ID</th><th>Submitted</th><th>Operation</th><th>Input</th><th>Status</th><th>Retries</th><th>Result / error</th></tr></thead>
+<tbody id="jobs"><tr><td colspan="7">Loading jobs…</td></tr></tbody></table></div></section>
+</main></body></html>
