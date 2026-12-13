@@ -154,8 +154,8 @@ func transform(kind, text string) string {
 }
 
 func (p *Pool) Get(id string) (models.Job, bool) { return p.jobs.Get(id) }
-func (p *Pool) All() []models.Job               { return p.jobs.All() }
-func (p *Pool) MaxAttempts() int                { return p.attempts }
+func (p *Pool) All() []models.Job                { return p.jobs.All() }
+func (p *Pool) MaxAttempts() int                 { return p.attempts }
 
 func (p *Pool) Workers() []Activity {
 	p.mu.Lock()
