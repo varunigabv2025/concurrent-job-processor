@@ -1,0 +1,8 @@
+/concurrent-job-processor
+/gotask
+*.exe
+*.test
+*.out
+.env
+*.mbox
+*.patch
